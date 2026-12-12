@@ -1,0 +1,11 @@
+version = 1
+SPDX-PackageName = "pxs-texshare"
+SPDX-PackageDownloadLocation = "https://github.com/PixelStereo/pxs-texshare"
+
+# Every file of this repository is offered under the same two licences: the GNU AGPL v3, or a commercial licence granted
+# by the copyright holder under a separate agreement (see LICENSING.md). What is in third_party keeps its own.
+[[annotations]]
+path = "**"
+precedence = "aggregate"
+SPDX-FileCopyrightText = "Pixel Stereo"
+SPDX-License-Identifier = "AGPL-3.0-only OR LicenseRef-PixelStereo-Commercial"

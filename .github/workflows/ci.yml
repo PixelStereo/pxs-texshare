@@ -1,0 +1,23 @@
+name: CI
+on:
+  push: { branches: [main] }
+  pull_request:
+  workflow_dispatch:
+
+permissions: { contents: read }
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: true
+      - run: cmake -S . -B build -DPXS_TEXSHARE_WARNINGS_AS_ERRORS=ON
+      - run: cmake --build build --config Release --parallel
+      - if: runner.os == 'macOS'
+        run: ctest --test-dir build -C Release --output-on-failure --no-tests=error
